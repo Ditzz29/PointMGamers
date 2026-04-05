@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Point M Gamers - Top Up FF</title>
+    <style>
+        /* Background Hitam & Biru Tua */
+        body {
+            background-color: #0a0e14;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #3b82f6;
+        }
+
+        h2 { text-align: center; color: #60a5fa; margin-bottom: 25px; }
+
+        .section { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        /* Grid Diamond */
+        .diamond-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .diamond-item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .diamond-item:hover { border-color: #60a5fa; background: #26334a; }
+        .diamond-item.active { border-color: #3b82f6; background: #3b82f6; }
+
+        .price { display: block; font-size: 12px; color: #94a3b8; }
+
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .btn-pay:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Point M Gamers</h2>
+
+    <!-- Input ID -->
+    <div class="section">
+        <label>1. Masukkan User ID</label>
+        <input type="number" id="userId" placeholder="Contoh: 12345678" required>
+    </div>
+
+    <!-- Pilih Nominal -->
+    <div class="section">
+        <label>2. Pilih Nominal Diamond</label>
+        <div class="diamond-grid" id="diamondGrid">
+            <div class="diamond-item" onclick="selectDiamond(this, 1000, '5 Diamond')">
+                5 DM <span class="price">Rp 1.000</span>
+            </div>
+            <div class="diamond-item" onclick="selectDiamond(this, 8000, '50 Diamond')">
+                50 DM <span class="price">Rp 8.000</span>
+            </div>
+            <div class="diamond-item" onclick="selectDiamond(this, 21000, '147 Diamond')">
+                147 DM <span class="price">Rp 21.000</span>
+            </div>
+            <div class="diamond-item" onclick="selectDiamond(this, 52000, '373 Diamond')">
+                373 DM <span class="price">Rp 52.000</span>
+           
+           
+            </div>
+        </div>
+    </div>
+
+    <!-- Pilih Pembayaran -->
+    <div class="section">
+        <label>3. Pilih Pembayaran</label>
+        <select id="paymentMethod">
+            <option value="dana">DANA (089513192447)</option>
+            <option value="gopay">GOPAY (083857251778)</option>
+        </select>
+    </div>
+
+    <button class="btn-pay" onclick="prosesBayar()">BAYAR SEKARANG</button>
+</div>
+
+<script>
+    let selectedAmount = 0;
+    let selectedName = "";
+
+    function selectDiamond(element, price, name) {
+        // Hapus kelas aktif dari semua item
+        document.querySelectorAll('.diamond-item').forEach(item => item.classList.remove('active'));
+        // Tambah kelas aktif ke yang dipilih
+        element.classList.add('active');
+        selectedAmount = price;
+        selectedName = name;
+    }
+
+    function prosesBayar() {
+        const userId = document.getElementById('userId').value;
+        const method = document.getElementById('paymentMethod').value;
+
+        if (!userId) {
+            alert("Silahkan masukkan User ID dulu!");
+            return;
+        }
+        if (selectedAmount === 0) {
+            alert("Silahkan pilih nominal Diamond!");
+            return;
+        }
+
+        // Logika Deep Link
+        // Catatan: Deep link langsung ke pengiriman uang biasanya butuh akses API Bisnis.
+        // Sebagai alternatif Pelajar, kita arahkan ke WhatsApp Konfirmasi atau Link Dana Kaget/QRIS.
+        
+        let url = "";
+        if (method === "dana") {
+            // Membuka aplikasi Dana (format umum)
+            url = `https://link.dana.id/qr/ANDA_INPUT_QR_DISINI`; 
+            // Jika ingin simpel via WA agar anda kirim QR:
+            url = `https://wa.me/6289513192447?text=Halo%20Admin,%20saya%20mau%20Top%20Up%20${selectedName}%0AID:%20${userId}%0ATotal:%20Rp${selectedAmount}`;
+        } else {
+            url = `https://wa.me/6283857251778?text=Halo%20Admin,%20saya%20mau%20Top%20Up%20${selectedName}%0AID:%20${userId}%0ATotal:%20Rp${selectedAmount}`;
+        }
+
+        window.location.href = url;
+    }
+</script>
+
+</body>
+</html>
